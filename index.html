@@ -7,7 +7,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
-<meta name="theme-color" content="#ffc9d4">
+<meta name="theme-color" content="#0b2a12">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -22,13 +22,13 @@
 /* VOICE: carnet d'éleveur, franc et pratique, lisible au soleil sur un téléphone
 IDEA: la fiche cartonnée de porcherie, accrochée au mur de la loge
 PICTURE: l'outil lui-même — alertes du jour et effectifs en tête
-COLOUR: bandeau rose cochon #ffc9d4, encre #1d1418, accent orange #ff5a1f ; nuit #161012
+COLOUR: bandeau en dégradé vert profond #0b2a12 → #3f7f2c, texte blanc, F vert tendre #b9e88f
 TYPE: Outfit 800 pour les titres et chiffres, Outfit 400/500 pour le reste
 LAYOUT: bandeau + onglets, cartes de chiffres, listes ; nav en bas sur mobile */
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#161012);--ink:light-dark(#1d1418,#f6eef0);--mut:light-dark(#6d5a60,#b9a5ab);
---pink:light-dark(#ffc9d4,#4a2430);--soft:light-dark(#fff3f6,#21171a);--line:light-dark(#efdde2,#3a2a30);
---acc:#ff5a1f;--accInk:#fff;--ok:light-dark(#0b7a4b,#5fd39b);--bad:light-dark(#c4251b,#ff7a6e);--warn:light-dark(#9a5a00,#ffc46b)}
+--bg:light-dark(#ffffff,#0f1612);--ink:light-dark(#14211a,#ecf5ee);--mut:light-dark(#566a5d,#a3b8aa);
+--pink:light-dark(#2f6b25,#245a1d);--soft:light-dark(#f0f7ea,#16221a);--line:light-dark(#d9e9cf,#28392a);
+--acc:#2f6b25;--accInk:#fff;--ok:light-dark(#15803d,#4ade80);--bad:light-dark(#c2410c,#fb923c);--warn:light-dark(#a16207,#facc15)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
@@ -80,7 +80,7 @@ td.act{white-space:nowrap;text-align:right}
 tr.clk{cursor:pointer}tr.clk:hover td{background:var(--soft)}
 .nw{white-space:nowrap}
 .tag{display:inline-block;font-size:13px;padding:2px 9px;border-radius:99px;background:var(--soft);white-space:nowrap}
-.tag.F{background:light-dark(#ffe1e8,#4a2430)}.tag.M{background:light-dark(#dde9ff,#1f2c45)}
+.tag.F{background:light-dark(#f3e4e6,#3d2a2e)}.tag.M{background:light-dark(#e1e8f2,#26303d)}
 .tag.vendu{background:light-dark(#e3f5ec,#173a2a)}.tag.mort{background:light-dark(#eee,#333)}
 .pos{color:var(--ok)}.neg{color:var(--bad)}
 .tot{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:14px}
@@ -95,7 +95,7 @@ tr.clk{cursor:pointer}tr.clk:hover td{background:var(--soft)}
 .track i.p{background:var(--ok)}.track i.m{background:var(--bad)}.track i.a{background:var(--acc)}
 .rw .n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .scroll{overflow-x:auto}
-.modal{position:fixed;inset:0;background:rgb(20 10 14/.55);display:none;align-items:flex-start;justify-content:center;padding:4vh 12px;z-index:20;overflow-y:auto}
+.modal{position:fixed;inset:0;background:rgb(12 18 14/.55);display:none;align-items:flex-start;justify-content:center;padding:4vh 12px;z-index:20;overflow-y:auto}
 .modal.on{display:flex}
 .sheet{background:var(--bg);border-radius:18px;width:min(620px,100%);padding:22px;box-shadow:0 20px 60px rgb(0 0 0/.3)}
 .sheet h3{font-size:24px;margin-bottom:16px;padding-right:40px}
@@ -129,6 +129,12 @@ dl.info dt{color:var(--mut);font-size:14px}dl.info dd{margin:0}
 .loge{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
 .loge:first-of-type{border-top:0}.loge b{font-size:17px}.loge small{color:var(--mut);font-size:13px;display:block}
 .fixbox{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--soft);border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:15px}.fixbox span{flex:1 1 200px}
+.top,.top h1{color:#fff}#sync{color:rgb(255 255 255/.82)}.top .ghost{color:#fff;border-color:rgb(255 255 255/.55);background:transparent}.brand svg{border-radius:14px;box-shadow:0 0 0 1.5px rgb(255 255 255/.35)}
+.top,.tabs{background:linear-gradient(90deg,#0b2a12,#3f7f2c)}.login{background:linear-gradient(160deg,#0a2410,#3f7f2c)}
+@media(max-width:700px){.tabs{background:var(--bg)}}
+.tabs button{color:#fff}.tabs button[aria-current=true]{color:var(--ink)}
+@media(max-width:700px){.tabs button{color:var(--ink)}.tabs button[aria-current=true]{color:#fff;background:var(--pink)}}
+.login .sheet h3,.login .sheet p{color:var(--ink)}
 #toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-size:15px;display:none;z-index:30;max-width:90vw}
 .note{font-size:13px;color:var(--mut);margin:10px 0 0}
 @media(max-width:700px){
@@ -148,7 +154,7 @@ dl.info dt{color:var(--mut);font-size:14px}dl.info dd{margin:0}
 <body>
 <header class="top">
  <div class="brand">
-  <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 18 8 6l16 7z" fill="#f28da3"/><path d="M50 18l6-12-16 7z" fill="#f28da3"/><circle cx="32" cy="34" r="24" fill="#ff9fb4"/><circle cx="32" cy="34" r="24" fill="none" stroke="#1d1418" stroke-width="2.5"/><ellipse cx="32" cy="41" rx="11" ry="8" fill="#f27a95" stroke="#1d1418" stroke-width="2.5"/><circle cx="28" cy="41" r="2" fill="#1d1418"/><circle cx="36" cy="41" r="2" fill="#1d1418"/><circle cx="23" cy="28" r="2.6" fill="#1d1418"/><circle cx="41" cy="28" r="2.6" fill="#1d1418"/></svg>
+  <svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a2410"/><stop offset="1" stop-color="#3f7f2c"/></linearGradient></defs><rect width="100" height="100" rx="22" fill="url(#lg1)"/><path d="M24 80V20h13l27 38V20h13v60H64L37 42v38z" fill="#ffffff"/><path d="M37 20h20v10H37zM37 44h12v9H37z" fill="#b9e88f"/></svg>
   <div><h1>Ferme NDRI</h1><p id="sync">Chargement…</p></div>
  </div>
  <button class="ghost sm" id="bkBtn">Sauvegarde</button>
@@ -205,7 +211,7 @@ dl.info dt{color:var(--mut);font-size:14px}dl.info dd{margin:0}
   <div class="tot" id="finTot"></div>
   <div id="finFix"></div>
   <div id="finLoc"></div>
-  <div class="card"><div class="bar" style="margin-bottom:6px"><h2 style="flex:1;margin:0">Opérations</h2><select id="fPoste" style="flex:0 1 220px"><option value="">Tous les postes</option></select></div><div id="tFin"></div></div>
+  <div class="card"><div class="bar" style="margin-bottom:6px"><h2 style="flex:1 1 auto;margin:0">Opérations</h2><select id="fPoste" style="flex:1 1 180px;max-width:260px"><option value="">Tous les postes</option></select></div><div id="tFin"></div></div>
   <div class="grid2">
    <div class="card"><h2>Résultat par mois</h2><div id="finMonths"></div></div>
    <div class="card"><h2>Dépenses par poste</h2><div id="finCats"></div></div>
@@ -226,7 +232,7 @@ dl.info dt{color:var(--mut);font-size:14px}dl.info dd{margin:0}
  <h3 id="mTitle"></h3><div id="mBody"></div>
 </div></div>
 <div class="login" id="login" hidden><form class="sheet" id="lgForm" novalidate>
- <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 18 8 6l16 7z" fill="#f28da3"/><path d="M50 18l6-12-16 7z" fill="#f28da3"/><circle cx="32" cy="34" r="24" fill="#ff9fb4"/><circle cx="32" cy="34" r="24" fill="none" stroke="#1d1418" stroke-width="2.5"/><ellipse cx="32" cy="41" rx="11" ry="8" fill="#f27a95" stroke="#1d1418" stroke-width="2.5"/><circle cx="28" cy="41" r="2" fill="#1d1418"/><circle cx="36" cy="41" r="2" fill="#1d1418"/><circle cx="23" cy="28" r="2.6" fill="#1d1418"/><circle cx="41" cy="28" r="2.6" fill="#1d1418"/></svg>
+ <svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="lg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a2410"/><stop offset="1" stop-color="#3f7f2c"/></linearGradient></defs><rect width="100" height="100" rx="22" fill="url(#lg2)"/><path d="M24 80V20h13l27 38V20h13v60H64L37 42v38z" fill="#ffffff"/><path d="M37 20h20v10H37zM37 44h12v9H37z" fill="#b9e88f"/></svg>
  <h3>Ferme NDRI</h3>
  <p id="lgIntro">Connectez-vous avec l'e-mail et le mot de passe créés dans Firebase.</p>
  <label class="fld"><span>E-mail</span><input id="lgMail" type="email" autocomplete="username" inputmode="email"></label>
@@ -240,7 +246,7 @@ dl.info dt{color:var(--mut);font-size:14px}dl.info dd{margin:0}
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const CATS={truie:'Truie',cochette:'Cochette',verrat:'Verrat',porcelet:'Porcelet',engrais:"Porc à l'engrais"};
-const CATF={aliment:'Aliment',veto:'Vétérinaire / médicaments',main:"Main-d'œuvre",achat:"Achat d'animaux",equip:'Équipement / bâtiment',location:'Location de loge',eau:'Eau / électricité',transport:'Transport',vente_porc:'Vente de porcs',vente_porcelet:'Vente de porcelets',autre:'Autre'};
+const CATF={aliment:'Aliment',veto:'Vétérinaire / médicaments',salaire:'Salaire',main:"Main-d'œuvre occasionnelle",achat:"Achat d'animaux",equip:'Équipement / bâtiment',location:'Location de loge',eau:'Eau / électricité',transport:'Transport',vente_porc:'Vente de porcs',vente_porcelet:'Vente de porcelets',autre:'Autre'};
 const MODES={especes:'Espèces',mm:'Mobile Money',banque:'Banque'};
 const TYPES={vaccin:'Vaccin',deparasitage:'Déparasitage',traitement:'Traitement',autre:'Autre'};
 const STAT={actif:'Présent',vendu:'Vendu',mort:'Mort'};
@@ -251,7 +257,7 @@ const F={
  saillie:{t:'une saillie / portée',f:[['truie','Truie','porc',1,'F'],['verrat','Verrat','porc',0,'M'],['date','Date de saillie','date',1],['dateMB','Date de mise bas réelle','date'],['vivants','Nés vivants','num'],['mortsnes','Mort-nés','num'],['sevres','Porcelets sevrés','num'],['dateSev','Date de sevrage','date'],['notes','Notes','area']]},
  sante:{t:'un soin',f:[['type','Type','sel',1,TYPES],['produit','Produit / vaccin','text',1],['porc','Animal','porc',0,''],['lot','Ou lot / groupe','text'],['date','Date','date',1],['rappel','Prochain rappel','date'],['cout','Coût (FCFA)','num'],['notes','Notes','area']],hint:'Le coût saisi ici est compté automatiquement dans les dépenses (poste Vétérinaire).'},
  pesee:{t:'une pesée',f:[['porc','Animal','porc',1,''],['date','Date','date',1],['poids','Poids (kg)','num',1]]},
- finance:{t:'une opération',f:[['sens','Type','sel',1,{depense:'Dépense',vente:'Recette / vente'}],['categorie','Poste','sel',1,CATF],['date','Date','date',1],['libelle','Libellé','text',1],['qte','Quantité (têtes, sacs, kg…)','num'],['loge','N° de loge','text'],['duree','Durée payée (mois)','num'],['montant','Montant total (FCFA)','num',1],['mode','Règlement','sel',1,MODES],['porc','Porc vendu (passe en « Vendu »)','porc',0,'']]}
+ finance:{t:'une opération',f:[['sens','Type','sel',1,{depense:'Dépense',vente:'Recette / vente'}],['categorie','Poste','sel',1,CATF],['date','Date','date',1],['libelle','Libellé','text',1],['qte','Quantité (têtes, sacs, kg…)','num'],['loge','N° de loge','text'],['duree','Durée payée (mois)','num'],['employe','Employé','text'],['periode','Mois payé','month'],['montant','Montant total (FCFA)','num',1],['mode','Règlement','sel',1,MODES],['porc','Porc vendu (passe en « Vendu »)','porc',0,'']]}
 };
 let S=[],col=null,tab='tableau',live=true,migr=false,fbReady=false,who='';
 
@@ -313,7 +319,7 @@ function openForm(kind,rec,preset){
  if(rec.id)$('#fDel').onclick=()=>askDel(rec.id);
  if(kind==='porc')$('#f_cat').onchange=e=>{const c=e.target.value;if(c==='truie'||c==='cochette')$('#f_sexe').value='F';if(c==='verrat')$('#f_sexe').value='M'};
  if(kind==='finance'){const s=$('#f_sens'),c=$('#f_categorie');
-  const sync=()=>{const loc=c.value==='location';$('#f_loge').closest('label').hidden=!loc;$('#f_duree').closest('label').hidden=!loc;$('#f_porc').closest('label').hidden=s.value!=='vente'};
+  const sync=()=>{const loc=c.value==='location',sal=c.value==='salaire';$('#f_employe').closest('label').hidden=!sal;$('#f_periode').closest('label').hidden=!sal;$('#f_loge').closest('label').hidden=!loc;$('#f_duree').closest('label').hidden=!loc;$('#f_porc').closest('label').hidden=s.value!=='vente'};
   s.onchange=()=>{if(s.value==='vente'&&!c.value.startsWith('vente'))c.value='vente_porc';if(s.value==='depense'&&c.value.startsWith('vente'))c.value='aliment';sync()};
   c.onchange=()=>{if(c.value.startsWith('vente'))s.value='vente';else s.value='depense';sync()};sync()}
  $('#frm').onsubmit=e=>{
@@ -322,7 +328,7 @@ function openForm(kind,rec,preset){
    if(t==='num')v=v===''?'':Number(v.replace(',','.'));
    if(v===''||Number.isNaN(v)){delete out[k];if(req)miss.push(l)}else out[k]=v}
   if(miss.length){toast('À remplir : '+miss.join(', '));return}
-  if(kind==='finance'){if(out.categorie==='location'){if(out.loge)out.loge=normLoge(out.loge)}else{delete out.loge;delete out.duree}if(out.sens!=='vente')delete out.porc}
+  if(kind==='finance'){if(out.categorie!=='salaire'){delete out.employe;delete out.periode}if(out.categorie==='location'){if(out.loge)out.loge=normLoge(out.loge)}else{delete out.loge;delete out.duree}if(out.sens!=='vente')delete out.porc}
   if(kind==='saillie'&&out.dateMB&&out.dateMB<out.date){toast('La mise bas ne peut pas précéder la saillie.');return}
   const dup=kind==='porc'&&of('porc').find(p=>p.id!==rec.id&&String(p.code).toLowerCase()===String(out.code).toLowerCase());
   if(dup){toast('Ce numéro est déjà utilisé par un autre porc.');return}
@@ -441,7 +447,7 @@ function render(){
   let h='',mk='';const msum={};for(const o of fl){const k=o.date.slice(0,7);msum[k]=(msum[k]||0)+(o.sens==='vente'?o.montant:-o.montant)}
   for(const o of fl){const k=o.date.slice(0,7);
    if(k!==mk){mk=k;const v=msum[k];h+=`<div class="ophead"><span>${MOISL[+k.slice(5)-1].replace(/^./,c=>c.toUpperCase())} ${k.slice(0,4)}</span><span class="${v>=0?'pos':'neg'}">${v>=0?'+':'−'} ${nf(Math.abs(v))} <small>FCFA</small></span></div>`}
-   const sub=[CATF[o.categorie]||'',o.loge?'loge '+o.loge:'',MODES[o.mode||'especes'],o.auto?'depuis Santé':''].filter(Boolean).join(' · ');
+   const sub=[CATF[o.categorie]||'',o.loge?'loge '+o.loge:'',o.employe||'',o.periode?MOISL[+o.periode.slice(5)-1]+' '+o.periode.slice(0,4):'',MODES[o.mode||'especes'],o.auto?'depuis Santé':''].filter(Boolean).join(' · ');
    h+=`<button class="op" data-edit="${o.id}"><span class="opd"><b>${+o.date.slice(8)}</b><small>${MOIS[+o.date.slice(5,7)-1].toLowerCase()}</small></span><span class="opm"><b>${esc(o.libelle||CATF[o.categorie]||'')}</b><small>${esc(sub)}</small></span><span class="opa ${o.sens==='vente'?'pos':'neg'}">${o.sens==='vente'?'+':'−'} ${nf(o.montant)}</span></button>`}
   $('#tFin').innerHTML=h+'<p class="note">Touchez une opération pour la modifier ou la supprimer.</p>'}
  /* locations de loges */
@@ -455,8 +461,8 @@ function render(){
 }
 
 /* ---------- rapports comptables ---------- */
-const PLAN0={location:'622',aliment:'602',veto:'604',main:'661',achat:'601',equip:'605',eau:'605',transport:'618',autre:'638',vente_porc:'702',vente_porcelet:'702',especes:'571',mm:'552',banque:'521'};
-const LIBC={'601':'Achats de marchandises','602':'Achats de matières premières et fournitures liées','604':'Achats stockés de matières et fournitures consommables','605':'Autres achats','618':'Autres frais de transport','638':'Autres charges externes','622':'Locations et charges locatives','661':'Rémunérations directes versées au personnel national','702':'Ventes de produits finis','701':'Ventes de marchandises','571':'Caisse','521':'Banques locales','552':'Monnaie électronique (téléphone portable)'};
+const PLAN0={location:'622',aliment:'602',veto:'604',salaire:'661',main:'637',achat:'601',equip:'605',eau:'605',transport:'618',autre:'638',vente_porc:'702',vente_porcelet:'702',especes:'571',mm:'552',banque:'521'};
+const LIBC={'601':'Achats de marchandises','602':'Achats de matières premières et fournitures liées','604':'Achats stockés de matières et fournitures consommables','605':'Autres achats','618':'Autres frais de transport','638':'Autres charges externes','637':'Rémunérations de personnel extérieur à l\'entreprise','622':'Locations et charges locatives','661':'Rémunérations directes versées au personnel national','702':'Ventes de produits finis','701':'Ventes de marchandises','571':'Caisse','521':'Banques locales','552':'Monnaie électronique (téléphone portable)'};
 const JNL={especes:'CA',mm:'MM',banque:'BQ'};
 const MOISL=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
 const planCfg=()=>({...PLAN0,...((byId('config_plan')||{}).comptes||{})});
