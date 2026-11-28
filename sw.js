@@ -1,6 +1,6 @@
 // Garde l'application disponible sans internet.
-const CACHE = 'porcherie-v7';
-const FILES = ['./', 'index.html', 'fb.js', 'config.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png',
+const CACHE = 'porcherie-v8';
+const FILES = ['./', 'index.html', 'fb.js', 'config.js', 'manifest.webmanifest', 'fn-icon-192.png', 'fn-icon-512.png', 'fn-apple-touch.png',
   'outfit-latin-400-normal.woff2', 'outfit-latin-500-normal.woff2', 'outfit-latin-700-normal.woff2', 'outfit-latin-800-normal.woff2'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener('activate', e => {
